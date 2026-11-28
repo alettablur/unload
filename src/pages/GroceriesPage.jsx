@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { useOutletContext } from "react-router-dom";
-import { Check } from "lucide-react";
 import FoldSection from "../components/shared/FoldSection.jsx";
 import Sheet from "../components/shared/Sheet.jsx";
 import GroceryForm from "../components/groceries/GroceryForm.jsx";
+import GroceryRow from "../components/groceries/GroceryRow.jsx";
 import { loadGroceries, setBought } from "../services/groceryService.js";
 import { otherPerson } from "../services/householdService.js";
 import { formatAgo } from "../utilities/dates.js";
@@ -50,7 +50,8 @@ export default function GroceriesPage({ household, userId }) {
   // the last one bought first
   const bought = groceries
     .filter((grocery) => grocery.bought)
-    .sort((a, b) => b.boughtAt - a.boughtAt);
+    .sort((a, b) => b.boughtAt - a.boughtAt)
+    .slice(0, 10); // the last ten, so the list does not grow forever
   const selectedGrocery = groceries.find(
     (grocery) => grocery.id === selectedId,
   );
@@ -67,6 +68,10 @@ export default function GroceriesPage({ household, userId }) {
     } catch (error) {
       setSaveError(error.message);
     }
+  }
+
+  function openSheet(grocery) {
+    setSelectedId(grocery.id);
   }
 
   function closeSheet() {
@@ -88,43 +93,14 @@ export default function GroceriesPage({ household, userId }) {
       ? `bought by ${nameOf(grocery.boughtBy)}, ${formatBoughtAt(grocery.boughtAt)}`
       : `added by ${nameOf(grocery.addedBy)}`;
 
-    // each row gets its own handlers, so the buttons know their grocery
-    function toggle() {
-      handleToggle(grocery);
-    }
-
-    function open() {
-      setSelectedId(grocery.id);
-    }
-
     return (
-      <li key={grocery.id} className="groceries-page__item">
-        <button
-          type="button"
-          className="groceries-page__check"
-          aria-pressed={grocery.bought}
-          aria-label={`${grocery.name} bought`}
-          onClick={toggle}
-        >
-          <span className="groceries-page__circle">
-            {grocery.bought && <Check size={16} aria-hidden="true" />}
-          </span>
-        </button>
-        <button type="button" className="groceries-page__edit" onClick={open}>
-          {/* a span, not a div: a button may only hold inline content */}
-          <span className="groceries-page__text">
-            <span
-              className={`t-body-strong ${grocery.bought ? "groceries-page__name--bought" : ""}`}
-            >
-              {grocery.name}
-            </span>
-            <span className="t-meta">{meta}</span>
-          </span>
-          <span className="groceries-page__amount t-chip">
-            ×{grocery.amount}
-          </span>
-        </button>
-      </li>
+      <GroceryRow
+        key={grocery.id}
+        grocery={grocery}
+        meta={meta}
+        onToggle={handleToggle}
+        onOpen={openSheet}
+      />
     );
   }
 

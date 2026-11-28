@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { Check, Minus, Plus } from "lucide-react";
+import { Check } from "lucide-react";
 import Button from "../shared/Button.jsx";
 import ConfirmDelete from "../shared/ConfirmDelete.jsx";
+import AmountStepper from "./AmountStepper.jsx";
+import DuplicateNotice from "./DuplicateNotice.jsx";
 import {
   addGrocery,
   loadGroceries,
@@ -22,7 +24,7 @@ export default function GroceryForm({
   const [name, setName] = useState(grocery ? grocery.name : "");
   const [amount, setAmount] = useState(grocery ? grocery.amount : 1);
   const [groceries, setGroceries] = useState([]); // the list, to spot a duplicate
-  const [justAdded, setJustAdded] = useState([]); // added since the sheet opened
+  const [justAdded, setJustAdded] = useState([]); // the last three added, newest on top
   const [saving, setSaving] = useState(false); // a second tap must not save twice
   const [error, setError] = useState("");
 
@@ -73,7 +75,8 @@ export default function GroceryForm({
     } else {
       run(async () => {
         const added = await addGrocery(household, { name, amount });
-        setJustAdded((list) => [added, ...list]); // the newest on top
+        // three at most, so the sheet does not grow with every Add
+        setJustAdded((list) => [added, ...list].slice(0, 3));
       });
     }
   }
@@ -90,14 +93,6 @@ export default function GroceryForm({
 
   function handleNameChange(event) {
     setName(event.target.value);
-  }
-
-  function decreaseAmount() {
-    setAmount(amount - 1);
-  }
-
-  function increaseAmount() {
-    setAmount(amount + 1);
   }
 
   function handleDelete() {
@@ -128,41 +123,18 @@ export default function GroceryForm({
           autoFocus
           onChange={handleNameChange}
         />
-        <Button
-          variant="soft"
-          small
-          label="One less"
-          disabled={amount === 1}
-          onClick={decreaseAmount}
-        >
-          <Minus size={16} aria-hidden="true" />
-        </Button>
-        <span className="t-body-strong" aria-live="polite">
-          {amount}
-        </span>
-        <Button variant="soft" small label="One more" onClick={increaseAmount}>
-          <Plus size={16} aria-hidden="true" />
-        </Button>
+        <AmountStepper amount={amount} onChange={setAmount} />
       </div>
 
       {duplicate && (
-        <div className="grocery-form__notice t-meta">
-          <span>
-            <strong>Already on the list</strong> · added by{" "}
-            {duplicate.addedBy === userId ? "you" : partner?.username}
-          </span>
-          {/* merging only when adding; when editing it is just a warning */}
-          {!grocery && (
-            <Button
-              variant="secondary"
-              small
-              disabled={saving}
-              onClick={addToDuplicate}
-            >
-              Set to {duplicate.amount + amount}
-            </Button>
-          )}
-        </div>
+        // merging only when adding; when editing it is just a warning
+        <DuplicateNotice
+          duplicate={duplicate}
+          addedByName={duplicate.addedBy === userId ? "you" : partner?.username}
+          amount={amount}
+          disabled={saving}
+          onMerge={grocery ? undefined : addToDuplicate}
+        />
       )}
 
       {justAdded.length > 0 && (
@@ -176,7 +148,9 @@ export default function GroceryForm({
                   size={16}
                   aria-hidden="true"
                 />
-                <span className="t-body-strong">{g.name}</span>
+                <span className="grocery-form__added-name t-body-strong">
+                  {g.name}
+                </span>
                 <span className="t-meta">just now</span>
               </li>
             ))}
