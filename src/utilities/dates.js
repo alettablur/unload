@@ -47,6 +47,15 @@ export function formatLongDay(date) {
   return date.toLocaleDateString(LOCALE, { weekday: "long", day: "numeric" });
 }
 
+// "Saturday 28 November"
+export function formatFullDate(date) {
+  return date.toLocaleDateString(LOCALE, {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+}
+
 // "23 Nov"
 export function formatShortDate(date) {
   return date.toLocaleDateString(LOCALE, { day: "numeric", month: "short" });
