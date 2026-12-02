@@ -47,6 +47,15 @@ export function formatLongDay(date) {
   return date.toLocaleDateString(LOCALE, { weekday: "long", day: "numeric" });
 }
 
+// "Saturday 28 November"
+export function formatFullDate(date) {
+  return date.toLocaleDateString(LOCALE, {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+}
+
 // "23 Nov"
 export function formatShortDate(date) {
   return date.toLocaleDateString(LOCALE, { day: "numeric", month: "short" });
@@ -58,6 +67,13 @@ export function formatTime(date) {
     hour: "2-digit",
     minute: "2-digit",
   });
+}
+
+// "morning" until 12, "afternoon" until 18, then "evening"
+export function partOfDay(hour) {
+  if (hour < 12) return "morning";
+  if (hour < 18) return "afternoon";
+  return "evening";
 }
 
 // "19:00" when it is 18:20: where a new time starts

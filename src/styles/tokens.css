@@ -81,6 +81,7 @@
   --tab-bar-item-size: 56px;
   --avatar-size: 32px;
   --avatar-size-large: 44px;
+  --icon-tile-size: 48px; /* the rounded square behind an icon on a Home card */
 
   /* Layout: designed for 360–430 px phones, centred column above that */
   --app-max-width: 480px;

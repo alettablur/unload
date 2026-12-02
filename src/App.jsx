@@ -75,7 +75,10 @@ function App() {
   return (
     <Routes>
       <Route element={<Layout household={household} userId={user.id} />}>
-        <Route index element={<HomePage />} />
+        <Route
+          index
+          element={<HomePage household={household} userId={user.id} />}
+        />
         <Route
           path="tasks"
           element={<TasksPage household={household} userId={user.id} />}

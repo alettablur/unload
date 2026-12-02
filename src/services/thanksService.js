@@ -1,6 +1,7 @@
 import Parse from "./parse.js";
 import { householdAcl, householdPointer } from "./householdService.js";
 import { userPointer } from "./authService.js";
+import { addDays } from "../utilities/dates.js";
 
 const Thanks = Parse.Object.extend("Thanks");
 const Task = Parse.Object.extend("Task");
@@ -54,4 +55,23 @@ export async function markThanksSeen(ids) {
   const rows = ids.map((id) => Thanks.createWithoutData(id));
   rows.forEach((row) => row.set("seen", true));
   await Parse.Object.saveAll(rows);
+}
+
+// US3: what the partner did in the last 24 hours and was not thanked for yet;
+// Us and Home both show these with a Thank button
+export function tasksToThank(tasks, thanks, partnerId) {
+  const since = addDays(new Date(), -1);
+  const thankedTaskIds = new Set(
+    thanks
+      .filter((thank) => thank.createdAt >= since)
+      .map((thank) => thank.taskId),
+  );
+
+  return tasks.filter(
+    (task) =>
+      task.done &&
+      task.doneAt >= since &&
+      task.assignedTo === partnerId &&
+      !thankedTaskIds.has(task.id),
+  );
 }

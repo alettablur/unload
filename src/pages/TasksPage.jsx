@@ -8,12 +8,8 @@ import RequestDetails from "../components/tasks/RequestDetails.jsx";
 import TaskCard from "../components/tasks/TaskCard.jsx";
 import TaskDetails from "../components/tasks/TaskDetails.jsx";
 import TaskForm from "../components/tasks/TaskForm.jsx";
-import {
-  loadTasks,
-  setDone,
-  takeTask,
-  undoDone,
-} from "../services/taskService.js";
+import useTickWithUndo from "../hooks/useTickWithUndo.js";
+import { loadTasks, takeTask } from "../services/taskService.js";
 import { loadRequests } from "../services/requestService.js";
 import {
   otherPerson,
@@ -58,10 +54,7 @@ export default function TasksPage({ household, userId }) {
   // the open requests (US2), loaded together with the tasks
   const [requests, setRequests] = useState([]);
   const [tasksError, setTasksError] = useState("");
-  const [saveError, setSaveError] = useState(""); // a tick or a take that could not be saved
-  // the message at the bottom, or null. After a tick it also has { task, copyId }
-  // for the Undo; after a take it is only { message }. One toast at a time.
-  const [toast, setToast] = useState(null);
+  const [saveError, setSaveError] = useState(""); // a take that could not be saved
   const [weekOffset, setWeekOffset] = useState(0); // 0 = this week
   // the day picked in the strip; null = today, or the Monday of another week
   const [pickedDay, setPickedDay] = useState(null);
@@ -72,6 +65,16 @@ export default function TasksPage({ household, userId }) {
   // on /tasks/abc123 the sheet shows task abc123; on /tasks, taskId is undefined
   const { taskId } = useParams();
   const navigate = useNavigate();
+
+  async function reloadTasks() {
+    setTasks(await loadTasks(household));
+  }
+
+  // the tick with its Undo toast; "Take it" and Accept show their own message too
+  const { toast, setToast, tickError, tick, undo } = useTickWithUndo(
+    household,
+    reloadTasks,
+  );
 
   useEffect(() => {
     async function load() {
@@ -90,19 +93,6 @@ export default function TasksPage({ household, userId }) {
 
     load();
   }, [household, tasksVersion]);
-
-  // every toast stays for 5 seconds (NFR5: the Undo after a tick)
-  useEffect(() => {
-    if (!toast) return;
-
-    function hideToast() {
-      setToast(null);
-    }
-
-    const timer = setTimeout(hideToast, 5000);
-    // a new toast (or Undo) before the 5 s are up: stop the old timer first
-    return () => clearTimeout(timer);
-  }, [toast]);
 
   if (tasksError) {
     return (
@@ -128,35 +118,6 @@ export default function TasksPage({ household, userId }) {
   function handleWeekChange(offset) {
     setWeekOffset(offset);
     setPickedDay(null);
-  }
-
-  async function handleToggle(task) {
-    try {
-      setSaveError("");
-      // setDone returns next week's copy of a weekly task, or null
-      const copy = await setDone(household, task, true);
-      setToast({
-        // the whole toast is bold, so quotes mark where a long title ends
-        message: `“${task.title}” · done`,
-        task,
-        copyId: copy ? copy.id : null,
-      });
-      setTasks(await loadTasks(household));
-    } catch (error) {
-      setSaveError(error.message);
-    }
-  }
-
-  async function handleUndo() {
-    const { task, copyId } = toast;
-    setToast(null);
-    try {
-      setSaveError("");
-      await undoDone(task.id, copyId);
-      setTasks(await loadTasks(household));
-    } catch (error) {
-      setSaveError(error.message);
-    }
   }
 
   // FR7. For now the deadline becomes the day, with no time; the
@@ -311,7 +272,7 @@ export default function TasksPage({ household, userId }) {
     }
 
     function toggle() {
-      handleToggle(task);
+      tick(task);
     }
 
     return (
@@ -349,7 +310,9 @@ export default function TasksPage({ household, userId }) {
 
       <WeekSwitch offset={weekOffset} onChange={handleWeekChange} />
 
-      {saveError && <p className="tasks-page__error t-meta">{saveError}</p>}
+      {(saveError || tickError) && (
+        <p className="tasks-page__error t-meta">{saveError || tickError}</p>
+      )}
 
       <div className="tasks-page__week" role="group" aria-label="Day">
         {weekDays.map(function renderWeekDay(date) {
@@ -452,10 +415,7 @@ export default function TasksPage({ household, userId }) {
       {/* last in the page, so it sits at the bottom, just above the tab bar;
           only a tick has something to undo */}
       {toast && (
-        <Toast
-          message={toast.message}
-          onUndo={toast.task ? handleUndo : undefined}
-        />
+        <Toast message={toast.message} onUndo={toast.task ? undo : undefined} />
       )}
     </>
   );

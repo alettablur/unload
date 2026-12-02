@@ -13,13 +13,13 @@ import {
   loadThanks,
   markThanksSeen,
   sendThanks,
+  tasksToThank,
 } from "../services/thanksService.js";
 import {
   otherPerson,
   personName,
   personSlot,
 } from "../services/householdService.js";
-import { addDays } from "../utilities/dates.js";
 import "./UsPage.css";
 
 export default function UsPage({
@@ -98,23 +98,8 @@ export default function UsPage({
     return <p className="us-page__status t-body">Loading…</p>;
   }
 
-  // what the partner did in the last 24 hours and I have not thanked for yet
-  const since = addDays(new Date(), -1);
-  const thankedTaskIds = new Set(
-    thanks
-      .filter((thank) => thank.createdAt >= since)
-      .map((thank) => thank.taskId),
-  );
   // no partner yet: nobody to thank
-  const tasksToThank = other
-    ? tasks.filter(
-        (task) =>
-          task.done &&
-          task.doneAt >= since &&
-          task.assignedTo === other.id &&
-          !thankedTaskIds.has(task.id),
-      )
-    : [];
+  const toThank = other ? tasksToThank(tasks, thanks, other.id) : [];
 
   // FR13: the thank-yous I received and have not closed yet
   const receivedThanks = thanks.filter(
@@ -200,11 +185,11 @@ export default function UsPage({
             </p>
           )}
 
-          {tasksToThank.length > 0 && (
+          {toThank.length > 0 && (
             <section className="us-page__section">
-              <SectionHeader title="Give thanks" count={tasksToThank.length} />
+              <SectionHeader title="Give thanks" count={toThank.length} />
               <ul className="us-page__thanks">
-                {tasksToThank.map((task) => (
+                {toThank.map((task) => (
                   <ThankRow
                     key={task.id}
                     task={task}
