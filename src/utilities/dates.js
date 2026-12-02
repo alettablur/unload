@@ -69,6 +69,13 @@ export function formatTime(date) {
   });
 }
 
+// "morning" until 12, "afternoon" until 18, then "evening"
+export function partOfDay(hour) {
+  if (hour < 12) return "morning";
+  if (hour < 18) return "afternoon";
+  return "evening";
+}
+
 // "19:00" when it is 18:20: where a new time starts
 export function nextFullHour() {
   const hour = (new Date().getHours() + 1) % 24;
