@@ -1,0 +1,163 @@
+.today-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+}
+
+/* --person-colour and --person-tint: my colours, as on a TaskCard */
+.today-card--a {
+  --person-colour: var(--person-a);
+  --person-tint: var(--person-a-tint);
+}
+
+.today-card--b {
+  --person-colour: var(--person-b);
+  --person-tint: var(--person-b-tint);
+}
+
+/* the bar: how much of today is done, in my colour. A <progress> element,
+   so the width comes from its value and not from an inline style */
+.today-card__progress {
+  appearance: none;
+  width: 100%;
+  height: var(--space-2);
+  margin-bottom: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+/* each browser draws the bar with its own pseudo-element */
+.today-card__progress::-webkit-progress-bar {
+  background: var(--surface-soft);
+}
+
+.today-card__progress::-webkit-progress-value {
+  background: var(--person-colour);
+}
+
+.today-card__progress::-moz-progress-bar {
+  background: var(--person-colour);
+}
+
+.today-card__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* a task, then "up for grabs": every row split by a thin line */
+.today-card__row,
+.today-card__grabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.today-card__row + .today-card__row,
+.today-card__list + .today-card__grabs {
+  border-top: var(--line-width-thin) solid var(--line-soft);
+}
+
+/* a full touch target around the circle; the up-for-grabs icon gets the
+   same column, so the titles line up */
+.today-card__check {
+  flex: none;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* only the circle of a task still to do can be tapped */
+button.today-card__check {
+  cursor: pointer;
+}
+
+.today-card__check:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+  border-radius: var(--radius-pill);
+}
+
+.today-card__circle {
+  width: var(--check-size);
+  height: var(--check-size);
+  display: grid;
+  place-items: center;
+  border: var(--line-width-strong) solid var(--person-colour);
+  border-radius: var(--radius-pill);
+  background: var(--person-tint);
+  color: var(--text-on-dark);
+}
+
+.today-card__circle--done {
+  background: var(--person-colour);
+}
+
+/* the title and the grey line open the task; at least a touch target high */
+.today-card__link {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch-target);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--text-ink);
+  text-decoration: none;
+}
+
+.today-card__link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-chip);
+}
+
+.today-card__title--done {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+}
+
+.today-card__time {
+  flex: none;
+}
+
+.today-card__empty {
+  margin: 0;
+  padding-block: var(--space-2);
+  color: var(--text-secondary);
+}
+
+/* up for grabs is mustard, as everywhere in the app */
+.today-card__grabs-icon {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-chip);
+  background: var(--status-open-tint);
+  color: var(--status-open);
+}
+
+.today-card__empty + .today-card__grabs {
+  border-top: var(--line-width-thin) solid var(--line-soft);
+}
+
+.today-card__grabs-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* many titles: one line, cut with "…" */
+.today-card__grabs-titles {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

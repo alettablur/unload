@@ -1,0 +1,19 @@
+/* Loading…, the load error and the empty list; .layout__main gives the padding */
+.groceries-page__status {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.groceries-page__error {
+  margin: 0;
+  color: var(--danger);
+}
+
+/* one card per section; the rows are GroceryRow */
+.groceries-page__list {
+  list-style: none;
+  margin: 0;
+  margin-top: var(--space-2);
+  padding-left: var(--space-1);
+  padding-right: var(--space-4);
+}
