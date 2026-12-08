@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
+import FoldSection from "../components/shared/FoldSection.jsx";
 import SectionHeader from "../components/shared/SectionHeader.jsx";
 import Sheet from "../components/shared/Sheet.jsx";
 import Toast from "../components/shared/Toast.jsx";
@@ -292,15 +293,16 @@ export default function TasksPage({ household, userId }) {
     );
   }
 
-  // an empty section is left out, not shown as a heading with nothing under it
-  function renderSection(title, sectionTasks, renderCard) {
-    if (sectionTasks.length === 0) return null;
+  // an empty section is left out, not shown as a heading with nothing under it;
+  // every section folds, so a busy week stays short (our decision)
+  function renderSection(title, sectionTasks, renderCard, startOpen = false) {
+    const count = sectionTasks.length;
+    if (count === 0) return null;
 
     return (
-      <section className="tasks-page__section">
-        <SectionHeader title={title} count={sectionTasks.length} />
-        <div className="tasks-page__list">{sectionTasks.map(renderCard)}</div>
-      </section>
+      <FoldSection title={title} count={count} startOpen={startOpen}>
+        {sectionTasks.map(renderCard)}
+      </FoldSection>
     );
   }
 
@@ -377,9 +379,10 @@ export default function TasksPage({ household, userId }) {
         </div>
       </section>
 
-      {/* first what only I can move forward (FR10), then what is overdue */}
-      {renderSection("To answer", toAnswer, renderRequest)}
-      {renderSection("Late", late, renderTask)}
+      {/* first what only I can move forward (FR10), then what is overdue;
+          these two start open because they need me, the rest start folded */}
+      {renderSection("To answer", toAnswer, renderRequest, true)}
+      {renderSection("Late", late, renderTask, true)}
       {renderSection("Up for grabs", upForGrabs, renderTask)}
       {other &&
         renderSection(`Waiting for ${other.username}`, waiting, renderRequest)}
