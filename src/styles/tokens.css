@@ -1,0 +1,102 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@600;700&display=swap");
+
+:root {
+  /* Surfaces */
+  --bg-page: #faf5e8;
+  --surface-card: #fffdf8;
+  --surface-soft: #eadfc8;
+  --line-soft: #e6dac4;
+
+  /* Text */
+  --text-ink: #2f2a24;
+  --text-secondary: #6b6157; /* every grey text; one grey keeps the contrast readable */
+  --text-on-dark: #fffdf8;
+
+  /* People: slot "a" = the list owner (brick), slot "b" = the partner (petrol).
+     A person keeps the same colour on both phones. */
+  --person-a: #b5523b;
+  --person-a-tint: #f6e1d8;
+  --person-b: #3e6e73;
+  --person-b-tint: #dceae9;
+
+  /* Status: always shown with an icon and a label too, never colour alone (NFR6) */
+  --status-open: #b7861e; /* up for grabs */
+  --status-open-tint: #f8ebc8;
+  --status-planned: #5e6e2e;
+  --status-planned-tint: #e7edd3;
+  --status-waiting: #7a4e7e; /* waiting for an answer / new time proposed */
+  --status-waiting-tint: #efe2ef;
+  --status-done: #8a7f74;
+  --status-done-tint: #efeae2;
+  --status-clash: #c8571b;
+  --status-clash-tint: #fbe3d3;
+
+  /* Accents and actions */
+  --accent-mustard: #d9a43b;
+  --accent-brick: #b5523b;
+  --action-primary: #2f2a24; /* primary buttons are warm black, not a person colour */
+  --danger: var(--accent-brick); /* error messages and Delete */
+
+  /* Focus: the ring around the element the keyboard is on */
+  --focus-ring: var(--accent-mustard);
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  /* Lines: thin splits rows; the normal one outlines fields, buttons and
+     pickers; strong marks what is picked and draws the circles to tick */
+  --line-width-thin: 1px;
+  --line-width: 1.5px;
+  --line-width-strong: 2px;
+
+  /* Type */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-text: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-chip: 10px;
+  --radius-control: 16px;
+  --radius-button: 18px;
+  --radius-button-small: 14px;
+  --radius-card: 20px;
+  --radius-sheet: 32px;
+  --radius-tab-bar: 28px;
+  --radius-pill: 999px;
+
+  /* Spacing (4 px grid; the half step only for the tiny gaps in chips and counts) */
+  --space-half: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --page-gutter: 24px;
+
+  /* Sizes: the smallest area a finger can tap (NFR6), and the height of
+     fields, buttons and choices */
+  --touch-target: 44px;
+  --control-height: 48px;
+  --check-size: 26px; /* the circle you tick on a task or a grocery */
+  --tab-bar-item-size: 56px;
+  --avatar-size: 32px;
+  --avatar-size-large: 44px;
+  --icon-tile-size: 48px; /* the rounded square behind an icon on a Home card */
+
+  /* Layout: designed for 360–430 px phones, centred column above that */
+  --app-max-width: 480px;
+
+  /* Effects */
+  --shadow-soft:
+    0 2px 6px rgba(47, 42, 36, 0.06), 0 10px 28px -4px rgba(122, 74, 42, 0.1);
+  --shadow-lifted: 0 16px 40px -6px rgba(122, 74, 42, 0.18);
+  --shadow-bar: 0 -4px 24px rgba(122, 74, 42, 0.1);
+  --glass-bg: rgba(255, 253, 248, 0.82);
+  --glass-blur: blur(24px);
+  --scrim: rgba(47, 42, 36, 0.45);
+
+  /* Background glow ("Sun corner, extra soft"). Swap the two colours to try
+     the other options from the Figma explorations. */
+  --glow-main: 217, 164, 59; /* mustard */
+  --glow-second: 242, 160, 123; /* peach */
+}

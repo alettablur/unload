@@ -1,0 +1,20 @@
+.home-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding-block: var(--space-3);
+}
+
+.home-row + .home-row {
+  border-top: var(--line-width-thin) solid var(--line-soft);
+}
+
+/* the text takes the room that is left; min-width: 0 lets a long title wrap */
+.home-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+}
