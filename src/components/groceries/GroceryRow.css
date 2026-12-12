@@ -41,7 +41,7 @@
 
 .grocery-row__check[aria-pressed="true"] .grocery-row__circle {
   border-color: var(--status-planned);
-  border-radius: var(--radius-chip);
+  border-radius: var(--radius-pill);
   background: var(--status-planned);
 }
 

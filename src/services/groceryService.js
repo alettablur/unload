@@ -20,7 +20,7 @@ export async function loadGroceries(household) {
   const results = await new Parse.Query(Grocery)
     .equalTo("list", householdPointer(household))
     .ascending("createdAt")
-    .limit(1000) // Parse returns only 100 rows unless asked for more
+    .limit(1000)
     .find();
 
   return results.map(toGrocery);
