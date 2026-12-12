@@ -87,6 +87,10 @@ export default function HomePage({ household, userId }) {
     }
 
     load();
+
+    const interval = setInterval(load, 10000);
+    return () => clearInterval(interval);
+    
   }, [household, listVersion]);
 
   async function handleThank(task) {

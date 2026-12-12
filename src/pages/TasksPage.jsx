@@ -93,6 +93,9 @@ export default function TasksPage({ household, userId }) {
     }
 
     load();
+      const interval = setInterval(load, 10000);
+        return () => clearInterval(interval);
+
   }, [household, tasksVersion]);
 
   if (tasksError) {
