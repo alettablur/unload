@@ -14,13 +14,13 @@
 
   /* People: slot "a" = the list owner (brick), slot "b" = the partner (petrol).
      A person keeps the same colour on both phones. */
-  --person-a: #b5523b;
+  --person-a: #9c4632;
   --person-a-tint: #f6e1d8;
   --person-b: #3e6e73;
   --person-b-tint: #dceae9;
 
   /* Status: always shown with an icon and a label too, never colour alone (NFR6) */
-  --status-open: #b7861e; /* up for grabs */
+  --status-open: #7a5a12; /* up for grabs */
   --status-open-tint: #f8ebc8;
   --status-planned: #5e6e2e;
   --status-planned-tint: #e7edd3;
@@ -33,7 +33,7 @@
 
   /* Accents and actions */
   --accent-mustard: #d9a43b;
-  --accent-brick: #b5523b;
+  --accent-brick: #9c4632;
   --action-primary: #2f2a24; /* primary buttons are warm black, not a person colour */
   --danger: var(--accent-brick); /* error messages and Delete */
 

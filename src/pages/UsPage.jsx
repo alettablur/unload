@@ -122,7 +122,7 @@ export default function UsPage({
       ) : (
         <>
           {receivedThanks.length > 0 && (
-            <ul className="us-page__thanks-notices" role="status">
+            <ul className="us-page__thanks-notices">
               {receivedThanks.map(function renderNotice(thank) {
                 function dismiss() {
                   handleDismiss(thank.id);
