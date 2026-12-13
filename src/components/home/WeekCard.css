@@ -1,0 +1,54 @@
+.week-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+}
+
+/* four columns of the same width */
+.week-card__numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+}
+
+/* the number above its label, though the label comes first in the HTML
+   (a <dt> must come before its <dd>) */
+.week-card__number {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.week-card__label {
+  color: var(--text-secondary);
+}
+
+.week-card__value {
+  margin: 0;
+}
+
+.week-card__value--open {
+  color: var(--status-open);
+}
+
+.week-card__value--planned {
+  color: var(--status-planned);
+}
+
+.week-card__value--done {
+  color: var(--status-done);
+}
+
+/* groceries belong to nobody: no person colour, no status colour */
+.week-card__value--to-buy {
+  color: var(--text-ink);
+}
+
+/* the rows under the numbers, split from them by a thin line */
+.week-card__rows {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--line-width-thin) solid var(--line-soft);
+}
