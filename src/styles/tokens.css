@@ -24,12 +24,10 @@
   --status-open-tint: #f8ebc8;
   --status-planned: #5e6e2e;
   --status-planned-tint: #e7edd3;
-  --status-waiting: #7a4e7e; /* waiting for an answer / new time proposed */
+  --status-waiting: #7a4e7e; /* waiting for an answer */
   --status-waiting-tint: #efe2ef;
   --status-done: #8a7f74;
   --status-done-tint: #efeae2;
-  --status-clash: #c8571b;
-  --status-clash-tint: #fbe3d3;
 
   /* Accents and actions */
   --accent-mustard: #d9a43b;

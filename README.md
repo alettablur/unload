@@ -18,13 +18,11 @@ Live version: <https://alettablur.github.io/unload/>
 ## Stack
 
 Vite, React 19, React Router 7 and the Parse SDK on Back4App, published with
-`gh-pages`. Icons come from `lucide-react`. The project started from the
-course kickstarter [`itu-tid/todo-26`](https://github.com/itu-tid/todo-26).
+`gh-pages`. Icons come from `lucide-react`.
 
 ## Running it
 
-Create a `.env.local` file in the project folder with the Back4App keys (ask
-the group; never commit this file):
+Create a `.env.local` file in the project folder with the Back4App keys (never commit this file):
 
 ```bash
 VITE_PARSE_SERVER_URL=...
@@ -38,7 +36,7 @@ Then:
 npm install
 npm run dev        # http://localhost:5173/unload/
 npm run lint
-npm run build      # also copies index.html to 404.html, so routes work on GitHub Pages
+npm run build
 npm run deploy     # build and publish to the gh-pages branch
 ```
 
@@ -47,7 +45,8 @@ npm run deploy     # build and publish to the gh-pages branch
 ```text
 src/
 ├── pages/        one file per route: Home, Tasks, Groceries, Us, Auth, Not found
-├── components/   shared/, layout/, tasks/, groceries/, us/
+├── components/   shared/, layout/, home/, tasks/, groceries/, us/
+├── hooks/        useTickWithUndo.js: tick a task off with a 5-second Undo (Home and Tasks)
 ├── services/     the only code that talks to Back4App
 ├── utilities/    dates.js
 └── styles/       tokens.css (colours, fonts, sizes) and base.css

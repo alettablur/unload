@@ -17,9 +17,7 @@
   color: var(--status-planned);
 }
 
-/* waiting for an answer and a new time proposed share one colour */
-.status-chip--waiting,
-.status-chip--rescheduled {
+.status-chip--waiting {
   background: var(--status-waiting-tint);
   color: var(--status-waiting);
 }
@@ -27,11 +25,6 @@
 .status-chip--done {
   background: var(--status-done-tint);
   color: var(--status-done);
-}
-
-.status-chip--clash {
-  background: var(--status-clash-tint);
-  color: var(--status-clash);
 }
 
 .status-chip--repeats {
