@@ -28,7 +28,7 @@
   outline-offset: var(--focus-ring-offset);
 }
 
-/* the tick: an empty circle to buy, a filled green square once bought */
+/* the tick: an empty circle to buy, a filled green circle once bought */
 .grocery-row__circle {
   width: var(--check-size);
   height: var(--check-size);

@@ -1,12 +1,4 @@
-import {
-  Calendar,
-  Check,
-  Clock,
-  Hand,
-  RefreshCw,
-  Repeat,
-  TriangleAlert,
-} from "lucide-react";
+import { Calendar, Check, Clock, Hand, Repeat } from "lucide-react";
 import "./StatusChip.css";
 
 // a status is always an icon and a label, never colour alone (NFR6)
@@ -14,9 +6,7 @@ const STATUSES = {
   open: { icon: Hand, label: "Up for grabs" },
   planned: { icon: Calendar, label: "Planned" },
   waiting: { icon: Clock, label: "Waiting" },
-  rescheduled: { icon: RefreshCw, label: "New time" },
   done: { icon: Check, label: "Done" },
-  clash: { icon: TriangleAlert, label: "Clash" },
   repeats: { icon: Repeat, label: "Every week" },
 };
 
